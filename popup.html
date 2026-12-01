@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oracle Academy Auto Answer</title>
+  <style>
+    :root {
+      --bg-canvas: #0d1117;
+      --bg-surface: #161b22;
+      --bg-input: #0d1117;
+      --border-default: #30363d;
+      --border-focus: #58a6ff;
+      --border-error: #f85149;
+      --text-primary: #f0f6fc;
+      --text-secondary: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent-primary: #2f81f7;
+      --accent-primary-hover: #1f6feb;
+      --success-fg: #3fb950;
+      --error-fg: #f85149;
+      --warning-fg: #d29922;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .header {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .section {
+      margin: 0 0 12px;
+      padding: 10px;
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      background: var(--bg-surface);
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .field-grid .field {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 1px;
+    }
+
+    input[aria-invalid="true"],
+    select[aria-invalid="true"] {
+      border-color: var(--border-error);
+    }
+
+    .input-group {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .input-group input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-ghost {
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text-muted);
+      color: var(--text-primary);
+    }
+
+    .field-hint {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .field-error {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--error-fg);
+      min-height: 0;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 8px 0 0;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin: 2px 0 0;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      padding: 8px 10px;
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      color: var(--text-primary);
+    }
+
+    .status {
+      margin-top: 8px;
+      min-height: 16px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .status[data-tone="success"] {
+      color: var(--success-fg);
+    }
+
+    .status[data-tone="warning"] {
+      color: var(--warning-fg);
+    }
+
+    .status[data-tone="error"] {
+      color: var(--error-fg);
+    }
+
+    .status[data-tone="info"] {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <h1>Oracle Academy Auto Answer</h1>
+      <p class="subtitle">Configure your OpenAI-compatible AI provider and automation behavior.</p>
+    </header>
+
+    <form id="settingsForm" novalidate>
+      <section class="section" aria-labelledby="provider-section-title">
+        <h2 id="provider-section-title" class="section-title">Provider &amp; Model</h2>
+
+        <div class="field">
+          <label class="field-label" for="provider">Provider Preset</label>
+          <select id="provider" name="provider" aria-describedby="providerHint"></select>
+          <p id="providerHint" class="field-hint">Selecting a preset auto-fills Base URL and a suggested Model.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="baseUrl">API Base URL</label>
+          <input
+            id="baseUrl"
+            name="baseUrl"
+            type="url"
+            placeholder="https://api.openai.com/v1"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="error-baseUrl"
+            required
+          >
+          <p id="error-baseUrl" class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="apiKey">API Key</label>
+          <div class="input-group">
+            <input
+              id="apiKey"
+              name="apiKey"
+              type="password"
+              placeholder="sk-..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="apiKeyHint"
+            >
+            <button
+              id="toggleApiKey"
+              class="btn-ghost"
+              type="button"
+              aria-pressed="false"
+              aria-label="Show API key"
+            >Show</button>
+          </div>
+          <p id="apiKeyHint" class="field-hint">Stored locally in Chrome extension storage.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="model">Model</label>
+          <input
+            id="model"
+            name="model"
+            type="text"
+            placeholder="gpt-4o-mini"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="error-model"
+            required
+          >
+          <p id="error-model" class="field-error" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="behavior-section-title">
+        <h2 id="behavior-section-title" class="section-title">Timing &amp; Automation</h2>
+
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="requestTimeoutMs">Request Timeout (ms)</label>
+            <input
+              id="requestTimeoutMs"
+              name="requestTimeoutMs"
+              type="number"
+              min="1000"
+              max="300000"
+              step="500"
+              aria-describedby="error-requestTimeoutMs"
+            >
+            <p id="error-requestTimeoutMs" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="submitDelayMs">Submit Delay (ms)</label>
+            <input
+              id="submitDelayMs"
+              name="submitDelayMs"
+              type="number"
+              min="0"
+              max="60000"
+              step="100"
+              aria-describedby="error-submitDelayMs"
+            >
+            <p id="error-submitDelayMs" class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <label class="checkbox-row" for="autoSubmit">
+          <input id="autoSubmit" name="autoSubmit" type="checkbox">
+          <span>Auto-submit after manual Answer click</span>
+        </label>
+
+        <label class="checkbox-row" for="autoRun">
+          <input id="autoRun" name="autoRun" type="checkbox">
+          <span>Auto-run across questions</span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn-primary" type="submit">Save Settings</button>
+        <button id="clearCacheBtn" class="btn-secondary" type="button" title="Clear cached answers for this browser session">Clear Cache</button>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script src="lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

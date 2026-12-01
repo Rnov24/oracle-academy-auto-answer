@@ -1,0 +1,16 @@
+# Environment and secrets
+.env
+.env.*
+
+# Local captures / raw workspace data
+raw/
+
+# Packaged archives
+*.zip
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
